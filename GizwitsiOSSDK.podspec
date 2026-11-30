@@ -16,7 +16,7 @@ Pod::Spec.new do |spec|
   #
 
 spec.name         = "GizwitsiOSSDK"
-spec.version      = "2.1.18"
+spec.version      = "2.1.19"
 spec.summary      = "GizwitsiOSSDK"
 spec.description  = <<-DESC
     机智云设备接入iOS SDK，用于和设备的连接和通讯
@@ -25,7 +25,7 @@ spec.description  = <<-DESC
 spec.homepage     = "https://github.com/gizwits/ios-v5-sdk-coco"
 spec.license = { :type => 'MIT', :file => 'LICENSE.txt' }
 spec.author       = { "Owner" => "rbwang@gizwits.com" }
-spec.platform     = :ios, "13.0"
+spec.platform     = :ios, "15.0"
 spec.source       = { :git => "https://github.com/gizwits/ios-v5-sdk-coco.git", :tag => "#{spec.version}" }
 #在上传之前可以进行本地测试,稍后另起文章写
 # spec.source = {:path=> '.'}

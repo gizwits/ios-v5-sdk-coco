@@ -1,7 +1,7 @@
 {
-  "version": "2.1.21",
+  "version": "2.1.22",
   "source": "/Users/Kylewang/Documents/Project/iossdkv5",
-  "source_commit": "ef22b34f4fe3037b80883c096e7010ff2afdffff",
+  "source_commit": "13febafdf0124beab51d2fb28cd5a4a8da72f068",
   "source_dirty": false,
   "xcode": "Xcode 27.2\nBuild version 27B52",
   "device_archs": [

@@ -65,6 +65,7 @@ public struct GizConfigStruct : Swift::Codable {
   public var productInfos: [GizwitsiOSSDK::GizProductInfoStruct]
   public var serverInfo: GizwitsiOSSDK::GizServerInfoStruct?
   public var enableBleAdvertisementData: Swift::Bool
+  public var filterDevicesByProductKey: Swift::Bool
   public init(from decoder: any Swift::Decoder) throws
   public init(appID: Swift::String, appSecret: Swift::String, productInfos: [GizwitsiOSSDK::GizProductInfoStruct], serverInfo: GizwitsiOSSDK::GizServerInfoStruct?)
   public init(appID: Swift::String, appSecret: Swift::String, productInfos: [GizwitsiOSSDK::GizProductInfoStruct], serverInfo: GizwitsiOSSDK::GizServerInfoStruct?, enableBleAdvertisementData: Swift::Bool)
@@ -1455,13 +1456,17 @@ public struct DataPointPosition : Swift::Codable {
   public init(from decoder: any Swift::Decoder) throws
 }
 public struct DataPointEnumAttribute : Swift::Codable {
-  public let display_name: Swift::String
+  public var display_name: Swift::String {
+    get
+  }
   public let name: Swift::String
   public let data_type: Swift::String
   public let position: GizwitsiOSSDK::DataPointPosition
   public let type: Swift::String
   public let id: Swift::Int
-  public let desc: Swift::String
+  public var desc: Swift::String {
+    get
+  }
   public let enumValues: [Swift::String]
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
@@ -1476,19 +1481,25 @@ public struct DataPointUIntSpec : Swift::Codable {
   public init(from decoder: any Swift::Decoder) throws
 }
 public struct DataPointUIntAttribute : Swift::Codable {
-  public let display_name: Swift::String
+  public var display_name: Swift::String {
+    get
+  }
   public let name: Swift::String
   public let data_type: Swift::String
   public let position: GizwitsiOSSDK::DataPointPosition
   public let uint_spec: GizwitsiOSSDK::DataPointUIntSpec
   public let type: Swift::String
   public let id: Swift::Int
-  public let desc: Swift::String
+  public var desc: Swift::String {
+    get
+  }
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
 }
 public struct DataPointEntity : Swift::Codable {
-  public let display_name: Swift::String
+  public var display_name: Swift::String {
+    get
+  }
   public let attrs: [GizwitsiOSSDK::DataPointAttribute]
   public let name: Swift::String
   public let id: Swift::Int
@@ -1496,13 +1507,17 @@ public struct DataPointEntity : Swift::Codable {
   public init(from decoder: any Swift::Decoder) throws
 }
 public struct DataPointAttribute : Swift::Codable {
-  public let display_name: Swift::String
+  public var display_name: Swift::String {
+    get
+  }
   public let name: Swift::String
   public let data_type: Swift::String
   public let position: GizwitsiOSSDK::DataPointPosition
   public let type: Swift::String
   public let id: Swift::Int
-  public let desc: Swift::String
+  public var desc: Swift::String {
+    get
+  }
   public let `enum`: [Swift::String]?
   public let uintAttribute: GizwitsiOSSDK::DataPointUIntAttribute?
   public func encode(to encoder: any Swift::Encoder) throws
@@ -1526,7 +1541,9 @@ public struct DataPointUIElement : Swift::Codable, Swift::Hashable {
   public let object: GizwitsiOSSDK::DataPointUIElementObject
   public let type: Swift::String
   public let key: Swift::String
-  public let title: Swift::String
+  public var title: Swift::String {
+    get
+  }
   public let items: [Swift::String]?
   public let bind: Swift::String?
   public let value: Swift::Float?

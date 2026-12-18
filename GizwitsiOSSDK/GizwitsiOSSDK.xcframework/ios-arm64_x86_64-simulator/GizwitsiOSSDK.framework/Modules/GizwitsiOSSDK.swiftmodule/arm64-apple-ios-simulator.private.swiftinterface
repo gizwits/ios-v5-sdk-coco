@@ -130,6 +130,7 @@ extension GizwitsiOSSDK::ESPTouchSmartConfig : GizwitsiOSSDK::ESPTouchDelegate {
   public func provideWiFiCredentials(ssid: Swift::String, password: Swift::String, timeout: Swift::Int, processHandler: @escaping (GizwitsiOSSDK::GizWiFiActivatorEvent) -> (), bindWithUid: Swift::Bool? = nil) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizBaseProfile?, GizwitsiOSSDK::GizActivatorException?>
   public func stopProvideWiFiCredentials() async -> GizwitsiOSSDK::GizResult<Swift::Int?, GizwitsiOSSDK::GizActivatorException?>
   public func sendDp(data: GizwitsiOSSDK::GizJSON) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizJSON?, GizwitsiOSSDK::GizCtrlException?>
+  public func sendRawData(_ data: Foundation::Data, awaitAck: Swift::Bool = false) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizJSON?, GizwitsiOSSDK::GizCtrlException?>
   public func removeDeviceDataListener(closure: @escaping (_ data: GizwitsiOSSDK::GizJSON) -> Swift::Void)
   public func addDeviceDataListener(closure: @escaping (_ data: GizwitsiOSSDK::GizJSON) -> Swift::Void)
   public func checkUpdate(firmwareType: GizwitsiOSSDK::GizOTAFirmwareType) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizCheckUpdateResultInfo, GizwitsiOSSDK::GizOTAException?>
@@ -747,6 +748,7 @@ public enum GizAPIException : Swift::Int, Swift::Codable {
 @_hasMissingDesignatedInitializers public class GizLanCapability : GizwitsiOSSDK::GizBaseCapability {
   override public func encode(to encoder: any Swift::Encoder) throws
   public func sendDpToUDP(data: GizwitsiOSSDK::GizJSON) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizJSON?, GizwitsiOSSDK::GizCtrlException?>
+  public func sendRawDataToUDP(_ data: Foundation::Data) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizJSON?, GizwitsiOSSDK::GizCtrlException?>
   @objc deinit
 }
 extension GizwitsiOSSDK::GizUserManager {
@@ -1584,6 +1586,7 @@ public enum GizCtrlException : Swift::Int, Swift::Codable {
   case GIZ_SDK_DEVICE_CONTROL_FAILED
   case GIZ_SDK_DATAPOINT_PARSE_FAILED
   case GIZ_SDK_DEVICE_NOT_READY
+  case GIZ_SDK_PARAM_INVALID
   public init?(rawValue: Swift::Int)
   public typealias RawValue = Swift::Int
   public var rawValue: Swift::Int {
@@ -1644,6 +1647,7 @@ public protocol GizSdkEventHandlerDelegate {
   public func bind(alias: Swift::String?, remark: Swift::String?) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizBindDeviceResultInfo, GizwitsiOSSDK::GizAPIException?>
   public func unBind() async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizUnBindDeviceResultInfo, GizwitsiOSSDK::GizAPIException?>
   public func sendDp(json: GizwitsiOSSDK::GizJSON) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizJSON?, GizwitsiOSSDK::GizCtrlException?>
+  public func sendRawData(_ data: Foundation::Data, awaitAck: Swift::Bool = false) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizJSON?, GizwitsiOSSDK::GizCtrlException?>
   public func startMusicalRhythm(sensitivity: Swift::Int?, mode: GizwitsiOSSDK::MusicalRhythmParseMode?, callback: @escaping (GizwitsiOSSDK::GizMusicalRhythmData) -> Swift::Void)
   public func stopMusicalRhythm()
   @objc deinit

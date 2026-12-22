@@ -144,8 +144,8 @@ extension GizwitsiOSSDK::GizUserManager {
   public func changeUserInfo(info: GizwitsiOSSDK::GizUserProfileParams) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::ChangeUserInfoRes, GizwitsiOSSDK::GizAPIException?>
   public func getUserInfo() async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizUserResultInfo?, GizwitsiOSSDK::GizAPIException?>
   public func changeEmail(newEmail: Swift::String, code: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizChangeEmailResultInfo, GizwitsiOSSDK::GizAPIException?>
-  public func sendEmailChangeEmailVerifyCode(email: Swift::String, lang: Swift::String?) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo, GizwitsiOSSDK::GizAPIException?>
-  public func sendMobileChangeEmailVerifyCode(phoneCode: Swift::String, phone: Swift::String, lang: Swift::String?) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo, GizwitsiOSSDK::GizAPIException?>
+  public func sendEmailChangeEmailVerifyCode(email: Swift::String, lang: Swift::String?, captcha: GizwitsiOSSDK::GizCaptchaInput? = nil) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo, GizwitsiOSSDK::GizAPIException?>
+  public func sendMobileChangeEmailVerifyCode(phoneCode: Swift::String, phone: Swift::String, lang: Swift::String?, captcha: GizwitsiOSSDK::GizCaptchaInput? = nil) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo, GizwitsiOSSDK::GizAPIException?>
 }
 public enum AuthenticationMethod : Swift::String {
   case oneProductKey
@@ -602,9 +602,9 @@ public protocol GizMusicalRhythmDataProvider {
   @objc deinit
 }
 extension GizwitsiOSSDK::GizUserManager {
-  public func sendMobileForgotPasswordVerifyCode(phoneCode: Swift::String, phone: Swift::String, lang: Swift::String?) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
+  public func sendMobileForgotPasswordVerifyCode(phoneCode: Swift::String, phone: Swift::String, lang: Swift::String?, captcha: GizwitsiOSSDK::GizCaptchaInput? = nil) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
   public func forgotWithEmail(email: Swift::String, code: Swift::String, password: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizForgotPasswordResultInfo?, GizwitsiOSSDK::GizAPIException?>
-  public func sendEmailForgotPasswordVerifyCode(email: Swift::String, lang: Swift::String?) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
+  public func sendEmailForgotPasswordVerifyCode(email: Swift::String, lang: Swift::String?, captcha: GizwitsiOSSDK::GizCaptchaInput? = nil) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
   public func forgotWithMobile(phoneCode: Swift::String, phone: Swift::String, code: Swift::String, password: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizForgotPasswordResultInfo?, GizwitsiOSSDK::GizAPIException?>
 }
 public enum GizOTAException : Swift::Int, Swift::Codable {
@@ -745,6 +745,10 @@ public enum GizAPIException : Swift::Int, Swift::Codable {
     get
   }
 }
+extension GizwitsiOSSDK::GizAPIException {
+  public func isCaptchaRequired(message: Swift::String?, detailMessage: Swift::String? = nil) -> Swift::Bool
+  public static func isCaptchaRequired(code: Swift::Int, message: Swift::String?, detailMessage: Swift::String? = nil) -> Swift::Bool
+}
 @_hasMissingDesignatedInitializers public class GizLanCapability : GizwitsiOSSDK::GizBaseCapability {
   override public func encode(to encoder: any Swift::Encoder) throws
   public func sendDpToUDP(data: GizwitsiOSSDK::GizJSON) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizJSON?, GizwitsiOSSDK::GizCtrlException?>
@@ -753,9 +757,9 @@ public enum GizAPIException : Swift::Int, Swift::Codable {
 }
 extension GizwitsiOSSDK::GizUserManager {
   public func registerWithMobile(phoneCode: Swift::String, phone: Swift::String, password: Swift::String, code: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizLoginResultInfo?, GizwitsiOSSDK::GizAPIException?>
-  public func sendMobileRegisterVerifyCode(phoneCode: Swift::String, phone: Swift::String, lang: Swift::String?) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
+  public func sendMobileRegisterVerifyCode(phoneCode: Swift::String, phone: Swift::String, lang: Swift::String?, captcha: GizwitsiOSSDK::GizCaptchaInput? = nil) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
   public func registerWithEmail(email: Swift::String, password: Swift::String, code: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizLoginResultInfo?, GizwitsiOSSDK::GizAPIException?>
-  public func sendEmailRegisterVerifyCode(email: Swift::String, lang: Swift::String?) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
+  public func sendEmailRegisterVerifyCode(email: Swift::String, lang: Swift::String?, captcha: GizwitsiOSSDK::GizCaptchaInput? = nil) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
   public func registerWithAccount(username: Swift::String, password: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizLoginResultInfo?, GizwitsiOSSDK::GizAPIException?>
 }
 @_hasMissingDesignatedInitializers public class GizBleCapability : GizwitsiOSSDK::GizBaseCapability {
@@ -1205,11 +1209,33 @@ public struct RegisterDeviceInfo : Swift::Codable {
 }
 extension GizwitsiOSSDK::GizUserManager {
   public func loginWithAccount(username: Swift::String, password: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizLoginResultInfo?, GizwitsiOSSDK::GizAPIException?>
-  public func sendMobileLoginVerifyCode(phoneCode: Swift::String, phone: Swift::String, lang: Swift::String?) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
+  public func sendMobileLoginVerifyCode(phoneCode: Swift::String, phone: Swift::String, lang: Swift::String?, captcha: GizwitsiOSSDK::GizCaptchaInput? = nil) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
   public func loginWithMobile(phoneCode: Swift::String, phone: Swift::String, code: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizLoginResultInfo?, GizwitsiOSSDK::GizAPIException?>
   public func loginWithEmail(email: Swift::String, code: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizLoginResultInfo?, GizwitsiOSSDK::GizAPIException?>
-  public func sendEmailLoginVerifyCode(email: Swift::String, lang: Swift::String?) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
+  public func sendEmailLoginVerifyCode(email: Swift::String, lang: Swift::String?, captcha: GizwitsiOSSDK::GizCaptchaInput? = nil) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizVerifyCodeResultInfo?, GizwitsiOSSDK::GizAPIException?>
   public func loginByAnonymous() async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizLoginResultInfo?, GizwitsiOSSDK::GizAPIException?>
+}
+public struct GizCaptchaInfo : Swift::Equatable, Swift::Codable, GizwitsiOSSDK::GizOpenApiResultInfo {
+  public let captchaId: Swift::String
+  public let captchaImage: Swift::String
+  public init(captchaId: Swift::String, captchaImage: Swift::String)
+  public init(_ dic: Swift::Dictionary<Swift::String, Any>)
+  public init(from decoder: any Swift::Decoder) throws
+  public static func normalizeBase64Image(_ raw: Swift::String) -> Swift::String
+  public static func == (a: GizwitsiOSSDK::GizCaptchaInfo, b: GizwitsiOSSDK::GizCaptchaInfo) -> Swift::Bool
+  public func encode(to encoder: any Swift::Encoder) throws
+}
+public struct GizCaptchaInput : Swift::Equatable, Swift::Codable {
+  public let captchaId: Swift::String
+  public let captchaCode: Swift::String
+  public let appVersion: Swift::String?
+  public init(captchaId: Swift::String, captchaCode: Swift::String, appVersion: Swift::String? = nil)
+  public static func == (a: GizwitsiOSSDK::GizCaptchaInput, b: GizwitsiOSSDK::GizCaptchaInput) -> Swift::Bool
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
+}
+extension GizwitsiOSSDK::GizUserManager {
+  public func getCaptcha() async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizCaptchaInfo?, GizwitsiOSSDK::GizAPIException?>
 }
 open class GizResult<T, U> : Swift::Encodable where T : Swift::Encodable, U : Swift::Encodable {
   public var message: Swift::String? {
@@ -1224,15 +1250,29 @@ open class GizResult<T, U> : Swift::Encodable where T : Swift::Encodable, U : Sw
   public var error: U? {
     get
   }
-  public init(message: Swift::String?, data: T?, error: U?, success: Swift::Bool)
+  public var captchaInfo: GizwitsiOSSDK::GizCaptchaInfo? {
+    get
+  }
+  public init(message: Swift::String?, data: T?, error: U?, success: Swift::Bool, captchaInfo: GizwitsiOSSDK::GizCaptchaInfo? = nil)
   convenience public init(message: Swift::String?, data: T?, success: Swift::Bool)
   convenience public init(data: T?, success: Swift::Bool)
   convenience public init(successMessage: Swift::String?, data: T?)
   convenience public init()
   convenience public init(error: U?)
   convenience public init(error: U?, message: Swift::String)
+  convenience public init(error: U?, message: Swift::String, captchaInfo: GizwitsiOSSDK::GizCaptchaInfo?)
   @objc deinit
   open func encode(to encoder: any Swift::Encoder) throws
+}
+extension GizwitsiOSSDK::GizResult where U == GizwitsiOSSDK::GizAPIException? {
+  public var isCaptchaRequired: Swift::Bool {
+    get
+  }
+}
+extension GizwitsiOSSDK::GizResult where U == GizwitsiOSSDK::GizAPIException {
+  public var isCaptchaRequired: Swift::Bool {
+    get
+  }
 }
 public enum GizUserGenderType : Swift::Int {
   case GizUserGenderMale
@@ -1685,10 +1725,17 @@ public protocol GizOpenApiResultInfo : Swift::Decodable, Swift::Encodable {
   init(_: Swift::Dictionary<Swift::String, Any>)
 }
 @_inheritsConvenienceInitializers public class GizOpenApiResult<T> : GizwitsiOSSDK::GizResult<T, GizwitsiOSSDK::GizAPIException?> where T : GizwitsiOSSDK::GizOpenApiResultInfo {
-  override public init(message: Swift::String?, data: T?, error: GizwitsiOSSDK::GizAPIException??, success: Swift::Bool)
+  override public init(message: Swift::String?, data: T?, error: GizwitsiOSSDK::GizAPIException??, success: Swift::Bool, captchaInfo: GizwitsiOSSDK::GizCaptchaInfo? = nil)
   @objc deinit
 }
 public struct GizOpenApiErrorInfo : GizwitsiOSSDK::GizOpenApiResultInfo {
+  public var detailMessage: Swift::String?
+  public var errorCode: Swift::Int
+  public var errorMessage: Swift::String?
+  public var captchaInfo: GizwitsiOSSDK::GizCaptchaInfo?
+  public var isCaptchaRequired: Swift::Bool {
+    get
+  }
   public init(_ dic: Swift::Dictionary<Swift::String, Any>)
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws

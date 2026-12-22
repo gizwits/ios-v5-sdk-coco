@@ -9,7 +9,6 @@
 #import "MQTTClient.h"
 #import "_GizwitsParser.h"
 #import "CocoaAsyncSocket.h"
-#import "_ZipArchive.h"
 #import "aubio.h"
 #import "ESPTouch.h"
 

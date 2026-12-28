@@ -7,6 +7,7 @@ import Accelerate
 import AudioUnit
 import SystemConfiguration.CaptiveNetwork
 import Combine
+import CommonCrypto
 import CoreBluetooth
 import CoreLocation
 import CryptoKit
@@ -14,6 +15,7 @@ import Darwin
 import Foundation
 @_exported import GizwitsiOSSDK
 import MachO
+import Security
 import Swift
 import SystemConfiguration
 import UIKit
@@ -53,9 +55,13 @@ public struct GizProductInfoStruct : Swift::Codable {
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
 }
-public struct GizServerInfoStruct : Swift::Codable {
+public struct GizServerInfoStruct : Swift::Codable, Swift::Equatable {
   public var openAPIInfo: Swift::String
-  public init(openAPIInfo: Swift::String)
+  public var m2mInfo: Swift::String?
+  public var mqttPort: Swift::Int?
+  public var useMqttTls: Swift::Bool?
+  public init(openAPIInfo: Swift::String, m2mInfo: Swift::String? = nil, mqttPort: Swift::Int? = nil, useMqttTls: Swift::Bool? = nil)
+  public static func == (a: GizwitsiOSSDK::GizServerInfoStruct, b: GizwitsiOSSDK::GizServerInfoStruct) -> Swift::Bool
   public func encode(to encoder: any Swift::Encoder) throws
   public init(from decoder: any Swift::Decoder) throws
 }
@@ -66,10 +72,49 @@ public struct GizConfigStruct : Swift::Codable {
   public var serverInfo: GizwitsiOSSDK::GizServerInfoStruct?
   public var enableBleAdvertisementData: Swift::Bool
   public var filterDevicesByProductKey: Swift::Bool
+  public var clientTlsConfig: GizwitsiOSSDK::GizClientTlsConfig?
   public init(from decoder: any Swift::Decoder) throws
   public init(appID: Swift::String, appSecret: Swift::String, productInfos: [GizwitsiOSSDK::GizProductInfoStruct], serverInfo: GizwitsiOSSDK::GizServerInfoStruct?)
   public init(appID: Swift::String, appSecret: Swift::String, productInfos: [GizwitsiOSSDK::GizProductInfoStruct], serverInfo: GizwitsiOSSDK::GizServerInfoStruct?, enableBleAdvertisementData: Swift::Bool)
+  public init(appID: Swift::String, appSecret: Swift::String, productInfos: [GizwitsiOSSDK::GizProductInfoStruct], serverInfo: GizwitsiOSSDK::GizServerInfoStruct?, enableBleAdvertisementData: Swift::Bool = false, clientTlsConfig: GizwitsiOSSDK::GizClientTlsConfig?)
   public func encode(to encoder: any Swift::Encoder) throws
+}
+public enum GizClientTlsError : Foundation::LocalizedError, Swift::Equatable {
+  case emptyPkcs12Data
+  case emptyClientCertificatePem
+  case emptyClientPrivateKeyPem
+  case emptyCaCertificatePem
+  case invalidPemFormat(Swift::String)
+  case invalidBase64(Swift::String)
+  case unsupportedPrivateKeyFormat(Swift::String)
+  case missingPrivateKeyPassword
+  case invalidCertificate(Swift::String)
+  case invalidPkcs12(Swift::String)
+  case keyCertificateMismatch
+  case identityImportFailed(Darwin::OSStatus)
+  public var errorDescription: Swift::String? {
+    get
+  }
+  public static func == (a: GizwitsiOSSDK::GizClientTlsError, b: GizwitsiOSSDK::GizClientTlsError) -> Swift::Bool
+}
+@_hasMissingDesignatedInitializers final public class GizClientTlsConfig : Swift::Equatable, Swift::Hashable, Swift::CustomStringConvertible {
+  final public let fingerprintSha256: Swift::String
+  final public let caFingerprintSha256: Swift::String?
+  final public var hasCustomCa: Swift::Bool {
+    get
+  }
+  final public func tlsIdentity() -> Swift::String
+  public static func == (lhs: GizwitsiOSSDK::GizClientTlsConfig, rhs: GizwitsiOSSDK::GizClientTlsConfig) -> Swift::Bool
+  final public func hash(into hasher: inout Swift::Hasher)
+  final public var description: Swift::String {
+    get
+  }
+  public static func fromPkcs12(data: Foundation::Data, password: Swift::String, caCertPem: Foundation::Data? = nil) throws -> GizwitsiOSSDK::GizClientTlsConfig
+  public static func fromPem(clientCertPem: Foundation::Data, clientKeyPem: Foundation::Data, keyPassword: Swift::String? = nil, caCertPem: Foundation::Data? = nil) throws -> GizwitsiOSSDK::GizClientTlsConfig
+  @objc deinit
+  final public var hashValue: Swift::Int {
+    get
+  }
 }
 @objc @_inheritsConvenienceInitializers public class ESPTouchSmartConfig : ObjectiveC::NSObject {
   public static let sharedInstance: GizwitsiOSSDK::ESPTouchSmartConfig
@@ -358,9 +403,15 @@ public protocol GizLanProfileProvider : GizwitsiOSSDK::GizBaseProfileProvider {
 }
 public protocol GizMQTTProfileProvider : GizwitsiOSSDK::GizBaseProfileProvider {
   var port: Swift::UInt16 { get }
+  var sslPort: Swift::UInt16 { get }
   var host: Swift::String { get set }
   var isOnline: Swift::Bool { get set }
   var rootDid: Swift::String? { get }
+}
+extension GizwitsiOSSDK::GizMQTTProfileProvider {
+  public var sslPort: Swift::UInt16 {
+    get
+  }
 }
 @_hasMissingDesignatedInitializers public class GizMqttProfile : GizwitsiOSSDK::GizBaseProfile, Swift::Equatable, GizwitsiOSSDK::GizMQTTProfileProvider {
   @Combine::Published<Swift::String> @_projectedValueProperty($host) public var host: Swift::String {
@@ -383,6 +434,18 @@ public protocol GizMQTTProfileProvider : GizwitsiOSSDK::GizBaseProfileProvider {
     _modify
   }
   public var $port: Combine::Published<Swift::UInt16>.Combine::Publisher {
+    get
+    @available(macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, *)
+    set
+  }
+  @Combine::Published<Swift::UInt16> @_projectedValueProperty($sslPort) public var sslPort: Swift::UInt16 {
+    get
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    set
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    _modify
+  }
+  public var $sslPort: Combine::Published<Swift::UInt16>.Combine::Publisher {
     get
     @available(macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, *)
     set

@@ -826,6 +826,8 @@ extension GizwitsiOSSDK::GizUserManager {
   public func registerWithAccount(username: Swift::String, password: Swift::String) async -> GizwitsiOSSDK::GizResult<GizwitsiOSSDK::GizLoginResultInfo?, GizwitsiOSSDK::GizAPIException?>
 }
 @_hasMissingDesignatedInitializers public class GizBleCapability : GizwitsiOSSDK::GizBaseCapability {
+  public func connect(skipAuthentication: Swift::Bool) async -> GizwitsiOSSDK::GizResult<Swift::Int?, GizwitsiOSSDK::GizConnectException?>
+  public func connectForProvisioning() async -> GizwitsiOSSDK::GizResult<Swift::Int?, GizwitsiOSSDK::GizConnectException?>
   public func getWiFiList(timeout: Foundation::TimeInterval = 30) async -> GizwitsiOSSDK::GizResult<[GizwitsiOSSDK::GizWiFiNetwork], GizwitsiOSSDK::GizCtrlException?>
   public func cancelGetWiFiList()
   public func syncTime(timeout: Foundation::TimeInterval = 30) async -> GizwitsiOSSDK::GizResult<Swift::Int?, GizwitsiOSSDK::GizCtrlException?>
